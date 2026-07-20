@@ -1,0 +1,73 @@
+{
+  "name": "event-ticketing-system",
+  "private": true,
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "react-dev": "vite",
+    "react-build": "vite build",
+    "react-preview": "vite preview",
+    "electron-dev": "wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .",
+    "electron-prod": "npm run react-build && cross-env NODE_ENV=production electron .",
+    "dev": "concurrently \"npm run react-dev\" \"npm run electron-dev\"",
+    "build:exe": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false npm run react-build && electron-builder --win"
+  },
+  "dependencies": {
+    "events": "^3.3.0",
+    "html5-qrcode": "^2.3.8",
+    "lucide-react": "^1.25.0",
+    "pouchdb": "^9.0.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "recharts": "^3.9.2",
+    "uuid": "^14.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.3",
+    "autoprefixer": "^10.4.19",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^31.0.0",
+    "electron-builder": "^26.15.3",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.1",
+    "vite": "^8.1.1",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.gatepass.pos",
+    "productName": "GatePassPOS",
+    "forceCodeSigning": false,
+    "directories": {
+      "output": "dist/electron-build"
+    },
+    "files": [
+      "dist/**/*",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
